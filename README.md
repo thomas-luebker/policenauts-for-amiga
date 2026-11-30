@@ -26,7 +26,7 @@ python3 mkpolicenautsdata.py disc1.cue disc2.cue disc3.cue --out path/to/Policen
 ```
 
 The three .cue files may come in any order. The tool unpacks disc 1's archives, converts the
-scenes, the effect packs, the action scenes' art and the sound of all three discs, and then the
+scenes, the effect packs, the action scenes' art, the fonts and the sound of all three discs, and then the
 movies, which take by far the longest. `--steps unpack,copy,scenes,packs,sound` leaves the movies
 out; a step that is done is not run again (`--force` does).
 
@@ -35,10 +35,6 @@ and any file that differs or is missing is named. `--check DRAWER` only does tha
 
 ## What is still missing
 
-- **The fonts.** The game draws its story text, its menu bubbles and the movie subtitles with
-  code, not from a font file on the disc. For the tested build they were captured from the game
-  running in an emulator. The tool cannot do that on its own yet; without them the engine falls
-  back to a system font and the movies have no subtitles.
 - **The engine** is not published yet.
 
 ## License

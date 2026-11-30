@@ -11,7 +11,7 @@ Junker HQ English patch v1.0.1 applied. Only the data track of each disc is read
 Writes the game's data into the drawer --out, which with the engine's files is the complete game:
   GAME1-3/*.SZ  ITP.BIN  PAK/     copied off disc 1 (scripts, the interpreter's tables, two packs)
   Scenes/       backgrounds, clickable areas, object cells, talking mouths      (step scenes)
-  Packs/        effect packs, the action scenes' art, glossary, name tags       (step packs)
+  Packs/        effect packs, the action scenes' art, glossary, fonts, name tags (step packs)
   Sound/ Sound2/ Sound3/          music, speech and effects of disc 1, 2, 3     (step sound)
   Movies/  OPDEMO.*               the movies and their English subtitles        (step movies)
 The steps are: unpack, copy, scenes, packs, sound, movies. A step whose output is there is not
@@ -23,10 +23,6 @@ differs or is missing is named at the end.
 
 Needs Python 3 with numpy and Pillow, and ffmpeg on the PATH (for the movies). Nothing here
 contains game data.
-
-Not made by this tool yet: Packs/TEXTFONT.bin and Packs/BUBFONT.bin (the text and menu fonts) and
-the font of the movie subtitles. The game draws them with code; they were captured from a running
-emulator. --fonts DIR takes a folder with subfont.json and bubfont.json from such a capture.
 """
 import argparse
 import concurrent.futures
@@ -229,10 +225,9 @@ def step_packs(a, discs, d1):
         o += struct.pack(">H", (r << 11 | (g << 1 | g >> 4) << 5 | b) or 1) if v else b"\0\0"
     with open(os.path.join(out, "MASQ1INS.bin"), "wb") as f:
         f.write(b"PNI1" + struct.pack(">HH", 16, 6) + o)
-    if a.fonts:
-        tool("textfont", "font", os.path.join(a.fonts, "subfont.json"), os.path.join(out, "TEXTFONT.bin"))
-        if os.path.exists(os.path.join(HERE, "bubfont.py")) and os.path.exists(os.path.join(a.fonts, "bubfont.json")):
-            tool("bubfont", "build", os.path.join(a.fonts, "bubfont.json"), os.path.join(out, "BUBFONT.bin"))
+    rb = os.path.join(d1, "FONT", "KPRFONT.RB")      # the game's own font: story text and menu bubbles
+    tool("kprfont", "text", rb, os.path.join(out, "TEXTFONT.bin"))
+    tool("kprfont", "bubble", rb, os.path.join(out, "BUBFONT.bin"))
     print(f"  {len(os.listdir(out))} files in Packs")
 
 
@@ -278,12 +273,9 @@ def one_movie(job):
 def step_movies(a, discs, d1):
     if not shutil.which("ffmpeg"):
         sys.exit("the movies need ffmpeg on the PATH (https://ffmpeg.org)")
-    out, font = os.path.join(a.out, "Movies"), None
+    out, font = os.path.join(a.out, "Movies"), os.path.join(a.work, "subfont.json")
     os.makedirs(out, exist_ok=True)
-    if a.fonts:
-        font = os.path.join(a.fonts, "subfont.json")
-    else:
-        print("  no --fonts: the movies are made without subtitles")
+    tool("kprfont", "json", os.path.join(d1, "FONT", "KPRFONT.RB"), font)   # the subtitles are drawn with the text font
     jobs, seen = [], set()
     for n in (1, 2, 3):
         for p in sorted(discs[n].files):
@@ -327,7 +319,6 @@ def main():
     ap.add_argument("--steps", default=",".join(STEPS), help="comma-separated: " + ", ".join(STEPS))
     ap.add_argument("--force", action="store_true", help="run a step even if its output is there")
     ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) // 2), help="movies converted at a time")
-    ap.add_argument("--fonts", help="folder with subfont.json (and bubfont.json) captured from the emulator")
     ap.add_argument("--check", metavar="DRAWER", help="only compare DRAWER with the tested build")
     a = ap.parse_args()
     if a.check:
