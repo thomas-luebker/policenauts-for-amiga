@@ -281,8 +281,7 @@ def step_movies(a, discs, d1):
     out, font = os.path.join(a.out, "Movies"), None
     os.makedirs(out, exist_ok=True)
     if a.fonts:
-        font = os.path.join(a.work, "subfont.font")
-        tool("movsub", "font", os.path.join(a.fonts, "subfont.json"), font)
+        font = os.path.join(a.fonts, "subfont.json")
     else:
         print("  no --fonts: the movies are made without subtitles")
     jobs, seen = [], set()
