@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Policenauts' data files for the Amiga engine, made from your own three Saturn discs (on a Mac/PC).
 
+  mkpolicenautsdata.py disc1.cue disc2.cue disc3.cue                    (fills the Policenauts drawer beside this tool)
   mkpolicenautsdata.py disc1.cue disc2.cue disc3.cue --out Policenauts
   mkpolicenautsdata.py disc1.cue disc2.cue disc3.cue --out Policenauts --steps scenes,packs
   mkpolicenautsdata.py --check Policenauts            (only compare a drawer with the tested build)
@@ -314,7 +315,7 @@ def check(out):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cue", nargs="*", help="the three discs' .cue files, in any order")
-    ap.add_argument("--out", help="the Policenauts drawer to fill")
+    ap.add_argument("--out", help="the Policenauts drawer to fill (default: the one beside this tool's drawer)")
     ap.add_argument("--work", default=os.path.join(HERE, "work"))
     ap.add_argument("--steps", default=",".join(STEPS), help="comma-separated: " + ", ".join(STEPS))
     ap.add_argument("--force", action="store_true", help="run a step even if its output is there")
@@ -323,8 +324,12 @@ def main():
     a = ap.parse_args()
     if a.check:
         return 0 if check(a.check) else 1
-    if len(a.cue) != 3 or not a.out:
-        ap.error("give the three .cue files and --out")
+    if len(a.cue) != 3:
+        ap.error("give the three discs' .cue files")
+    if not a.out:                                    # as the engine package unpacks: the drawer beside this tool
+        a.out = os.path.join(os.path.dirname(HERE), "Policenauts")
+        if not os.path.exists(os.path.join(a.out, "pngame")):
+            sys.exit(f"no Policenauts drawer at {a.out}: unpack the whole package, or give --out")
     steps = a.steps.split(",")
     if set(steps) - set(STEPS):
         ap.error("unknown step: " + " ".join(sorted(set(steps) - set(STEPS))))
