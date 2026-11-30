@@ -18,20 +18,28 @@ no pictures, no sound, no text. Without your own discs there is no game.
 - **An Amiga** with AmigaOS 3.x, a 68060 or comparable, an RTG card (Picasso96 / CyberGraphX,
   15 bit or more) and AHI. Developed on an A4000 with a 68060 and a ZZ9000.
 
-## Making the game data
+## Making the game
 
-```
-cd datatool
-python3 mkpolicenautsdata.py disc1.cue disc2.cue disc3.cue --out path/to/Policenauts
-```
+1. Unpack the engine archive on your Mac or PC. It holds the `Policenauts` drawer (the engine,
+   without game data) and `Policenauts-DataTool` (this repository's `datatool/`).
+2. Open a terminal in `Policenauts-DataTool` and run:
 
-The three .cue files may come in any order. The tool unpacks disc 1's archives, converts the
-scenes, the effect packs, the action scenes' art, the fonts and the sound of all three discs, and then the
-movies, which take by far the longest. `--steps unpack,copy,scenes,packs,sound` leaves the movies
-out; a step that is done is not run again (`--force` does).
+   ```
+   python3 mkpolicenautsdata.py path/to/disc1.cue path/to/disc2.cue path/to/disc3.cue
+   ```
 
-At the end every file is compared with `policenautsdata.sha1`, the checksums of the tested build,
-and any file that differs or is missing is named. `--check DRAWER` only does that comparison.
+   The three .cue files may come in any order. The tool unpacks disc 1's archives, converts the
+   scenes, the effect packs, the action scenes' art, the fonts and the sound of all three discs,
+   and then the movies, which take by far the longest. A step that is done is not run again
+   (`--force` does); `--steps unpack,copy,scenes,packs,sound` leaves the movies out. With a clone
+   of this repository, add `--out path/to/Policenauts`.
+
+   At the end every file is compared with `policenautsdata.sha1`, the checksums of the tested
+   build, and any file that differs or is missing is named. `--check DRAWER` only does that
+   comparison.
+3. Copy the `Policenauts` drawer and `Policenauts.info` to the Amiga. The drawer must stay
+   writable, because the saves go there. Then double-click **PlayGame** (a screen of its own) or
+   **Policenauts_Window** (a window on an RTG Workbench).
 
 ## What is still missing
 
