@@ -15,8 +15,9 @@ no pictures, no sound, no text. Without your own discs there is no game.
 - **Python 3 with numpy and Pillow** on a Mac, Linux or Windows PC (`pip install numpy pillow`).
 - **ffmpeg** on the PATH, for the movies.
 - About 3 GB of free space for the finished game.
-- **An Amiga** with AmigaOS 3.x, a 68060 or comparable, an RTG card (Picasso96 / CyberGraphX,
-  15 bit or more) and AHI. Developed on an A4000 with a 68060 and a ZZ9000.
+- **An Amiga** with AmigaOS 3.x, a 68060 at 50 MHz (the target; a 68040 at 40 MHz may do,
+  untested), an RTG card (Picasso96 / CyberGraphX, 15 bit or more) and AHI. Developed on an
+  A4000 with a 68060 and a ZZ9000. This is a Saturn game: a 68030 starts it but cannot keep up.
 
 ## Making the game
 
