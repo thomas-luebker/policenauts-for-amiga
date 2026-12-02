@@ -39,8 +39,17 @@ no pictures, no sound, no text. Without your own discs there is no game.
    build, and any file that differs or is missing is named. `--check DRAWER` only does that
    comparison.
 3. Copy the `Policenauts` drawer and `Policenauts.info` to the Amiga. The drawer must stay
-   writable, because the saves go there. Then double-click **PlayGame** (a screen of its own) or
-   **Policenauts_Window** (a window on an RTG Workbench).
+   writable, because the saves go there. Then double-click one of these:
+   - **PlayGame:** a 320x240 screen of its own. The fastest.
+   - **Policenauts_Window:** a window on an RTG Workbench (15 bit or more). As fast.
+   - **Policenauts_Window2x**, **Policenauts_Window4x:** the same window at two or four times
+     the size (640x480, 1280x960).
+   - **PlayGame2x**, **PlayGame4x:** a screen of its own at 640x480 or 1280x960 with the picture
+     enlarged, for monitors that cannot show 320x240.
+
+   The enlarged sizes are slow: four or sixteen times the pixels go to the graphics card. On an
+   A4000 with a ZZ9000 a busy scene runs at under half speed at 2x. On a pVision card they stall
+   the machine; use the plain window there.
 
 ## What is still missing
 
