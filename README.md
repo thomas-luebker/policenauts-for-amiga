@@ -104,10 +104,6 @@ are in the game's own System menu. Voices are on; `pngame TEXT` in a Shell start
 - **Not checked:** nobody has played it from the first scene to the last on an Amiga yet. A
   test program on the Mac walks the scripts from start to end, and the Amiga has loaded a save
   from a later act, but that is not the same.
-- **Missing or simpler than the original**, among other things: faces do not blink; the glossary
-  does not remember between sessions what you have read; the action scenes leave out rotation,
-  sparks, flashes and colour effects; some picture effects are approximations; close-ups with a
-  talking face run slower than on the Saturn.
 - **Never seen on an Amiga yet:** discs 2 and 3 in real play, and the action scenes played by
   hand to the end.
 
