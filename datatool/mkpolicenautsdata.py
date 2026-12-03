@@ -197,6 +197,7 @@ def step_scenes(a, discs, d1):
             shutil.copyfile(os.path.join(tmp, f), os.path.join(out, f))
     shutil.rmtree(tmp)
     print("  " + last_line(tool("mouth", "convert", os.path.join(d1, "DATA"), out)), flush=True)
+    print("  " + last_line(tool("mouth", "eyes", os.path.join(d1, "DATA"), out)), flush=True)   # the blink
 
 
 def step_packs(a, discs, d1):

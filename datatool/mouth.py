@@ -2,6 +2,7 @@
 """Talking mouths of the scene cells (Policenauts, Saturn) -> Scenes/Snnnn.pnm for pngame.
 
   mouth.py convert DATADIR OUTDIR     every scene with talking cells -> OUTDIR/S%04X.pnm
+  mouth.py eyes DATADIR OUTDIR        their eyes (the blink) -> OUTDIR/S%04X.pne, same layout
   mouth.py ls FILE.XDT                list a scene's mouths
 
 What the original does (read in BOOT.BIN and DISPLAY.BIN):
@@ -31,8 +32,9 @@ import scene
 import xdt
 
 
-def mouths(b):
-    """[(id2, cell, x, y, w, h, [frame pixels as BGR555 lists])] of a scene file's talking cells."""
+def mouths(b, slot=0):
+    """[(id2, cell, x, y, w, h, [frame pixels as BGR555 lists])] of a scene file's talking cells.
+    slot 0: the mouths; slot 1: the eyes (the blink)."""
     out = []
     b = scene.embedded(b)
     if b[:4] == b'\xff\xff\xff\xff' or len(b) < 0x20:
@@ -53,7 +55,7 @@ def mouths(b):
             a, s = ch[k]
             if s < 8:
                 continue
-            off = struct.unpack('>I', b[a:a + 4])[0]          # +0 mouth (slot 0); +4 = eyes (slot 1)
+            off = struct.unpack('>I', b[a + 4 * slot:a + 4 * slot + 4])[0]   # +0 mouth (slot 0); +4 = eyes (slot 1)
             if not 8 <= off <= s - 12:
                 continue
             x, y, w, h, n = struct.unpack('>hhhhI', b[a + off:a + off + 12])
@@ -87,13 +89,14 @@ def main(argv):
         for id2, cid, x, y, w, h, fr in mouths(open(argv[2], 'rb').read()):
             print(f'object {id2} cell {cid}: {len(fr)} frames {w}x{h} at {x},{y}')
         return
-    if len(argv) < 4 or argv[1] != 'convert':
+    if len(argv) < 4 or argv[1] not in ('convert', 'eyes'):
         raise SystemExit(__doc__)
+    slot, ext, what = (1, '.pne', 'eyes') if argv[1] == 'eyes' else (0, '.pnm', 'mouths')
     os.makedirs(argv[3], exist_ok=True)
     files = total = 0
     for f in sorted(glob.glob(os.path.join(argv[2], 'S*.XDT'))):
         name = os.path.basename(f)[:-4]
-        ms = mouths(open(f, 'rb').read())
+        ms = mouths(open(f, 'rb').read(), slot)
         if not ms:
             continue
         o = bytearray(b'PNM1' + struct.pack('>H', len(ms)))
@@ -101,11 +104,11 @@ def main(argv):
             o += struct.pack('>HHhhHHH', id2, cid, x, y, w, h, len(fr))
             for px in fr:
                 o += rgb565(px)
-        open(os.path.join(argv[3], name + '.pnm'), 'wb').write(o)
+        open(os.path.join(argv[3], name + ext), 'wb').write(o)
         files += 1
         total += len(ms)
-        print(name, len(ms), 'mouths', flush=True)
-    print(files, 'files,', total, 'mouths')
+        print(name, len(ms), what, flush=True)
+    print(files, 'files,', total, what)
 
 
 if __name__ == '__main__':
