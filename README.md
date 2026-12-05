@@ -6,7 +6,7 @@ it playable in English. This project runs the Sega Saturn version with that Engl
 **AmigaOS 3.x**: a new engine for the 68k that plays the game's own scripts, pictures, movies,
 music and voices. No emulator.
 
-This is a **test version** (0.9.1, December 2026). The whole story can be played, but it has not
+This is a **test version** (0.9.2, December 2026). The whole story can be played, but it has not
 been played from start to finish on an Amiga yet: see
 [What works and what doesn't](#what-works-and-what-doesnt).
 
