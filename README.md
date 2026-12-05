@@ -15,6 +15,23 @@ three discs**. The Amiga engine comes as a download under [Releases](../../relea
 contains anything of Konami's or of Junker HQ's: no code, no pictures, no sound, no text. Without
 your own discs there is no game.
 
+## What's new in 0.9.2
+
+- **Faces blink**, with the original's timing.
+- **The glossary remembers** what you have read: it is kept in your saves.
+- **The shooting scenes** (floor 20, the mass driver, the lobby) show the original's life gauge,
+  bullets and crosshair.
+- Music pauses and resumes where the story asks for it, and effect overlays draw faster.
+
+**Coming from 0.9.1:** replace `pngame`, `pnplay` and the start icons in your `Policenauts`
+drawer and keep your saves. Run the DataTool's scenes step once more for the eye pictures:
+
+```
+python3 mkpolicenautsdata.py disc1.cue disc2.cue disc3.cue --steps unpack,scenes --force
+```
+
+Saves from earlier versions load and start with an empty glossary.
+
 ## What you need
 
 - **Policenauts for the Sega Saturn**, all three discs, as bin/cue images, with the
@@ -73,14 +90,16 @@ clock.
 
 | Machine | Start icon | |
 |---|---|---|
-| A4000, 68060 at 50 MHz, ZZ9000 | PlayGame, Policenauts_Window | full speed; movies play; the first act played |
+| A4000, 68060 at 50 MHz, ZZ9000 | PlayGame, Policenauts_Window | full speed; movies play; the first act played; the three shooting scenes run |
 | A4000, 68060 at 50 MHz, ZZ9000 | PlayGame2x | under half speed in a busy scene |
 | A3000, 68060 at 50 MHz, ZZ9000 | Policenauts_Window2x | starts, the intro and the opening demo play; not timed |
 | A1200, 68060 (TF1260), pVision | Policenauts_Window | full speed; a movie shows about 15 of its 24 pictures a second, the sound stays in step |
 | A1200, 68060 (TF1260), pVision | the enlarged sizes | stall the machine: do not use them with this card |
 | A1200, 68030 (ACA1234), pVision | PlayGame | title and text at full speed; movies are a slide show under their sound |
 
-A 68040 has not been tested. The DataTool has been run on a Mac only.
+| FS-UAE, 68040, uaegfx (emulated) | Policenauts_Window | the 0.9.2 changes seen working: blink, glossary in saves, the shooting scenes; too slow to judge speed |
+
+A real 68040 has not been tested. The DataTool has been run on a Mac only.
 
 ## Playing
 
