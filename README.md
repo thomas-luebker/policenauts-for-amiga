@@ -85,7 +85,7 @@ only compares a drawer with the checksums. `python3 mkpolicenautsdata.py --help`
 
 ## How it runs
 
-Seen on real machines. "Full speed" is a busy scene (the shuttle cockpit) measured against the
+Seen on real machines and one emulator. "Full speed" is a busy scene (the shuttle cockpit) measured against the
 clock.
 
 | Machine | Start icon | |
@@ -96,7 +96,6 @@ clock.
 | A1200, 68060 (TF1260), pVision | Policenauts_Window | full speed; a movie shows about 15 of its 24 pictures a second, the sound stays in step |
 | A1200, 68060 (TF1260), pVision | the enlarged sizes | stall the machine: do not use them with this card |
 | A1200, 68030 (ACA1234), pVision | PlayGame | title and text at full speed; movies are a slide show under their sound |
-
 | FS-UAE, 68040, uaegfx (emulated) | Policenauts_Window | the 0.9.2 changes seen working: blink, glossary in saves, the shooting scenes; too slow to judge speed |
 
 A real 68040 has not been tested. The DataTool has been run on a Mac only.
